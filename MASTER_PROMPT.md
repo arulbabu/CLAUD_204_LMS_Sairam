@@ -67,6 +67,39 @@ wait for my task.
 
 ---
 
+## Day-to-day: keeping the repo in sync
+
+Work on `master`; there are no feature branches on this project.
+
+```bash
+git pull origin master          # ALWAYS before starting — the other machine may be ahead
+# ... do the work ...
+git add -A
+git commit -m "..."             # see the style note below
+git push origin master
+```
+
+Rules that keep this repo clean:
+
+- **Commit the generated audio and the question bank.** They are the deliverable, not build
+  output — `scorm-quiz/` must be clonable and immediately deployable.
+- **Do not commit zips or review folders.** `.gitignore` already covers
+  `LT_Quiz_*.zip`, `LT_Quiz_BeforeAfter_*/`, `Feedback_v3_Pending_Images*`, `scorm-quiz/.vercel/`
+  and `SOURCE/gemini_key.txt`. Add new build artefacts there rather than committing them.
+- **Never commit credentials.** `SOURCE/gemini_key.txt` is gitignored; AWS keys live only in
+  `~/.aws/credentials`. `SOURCE/test_key.py` reads the key from the gitignored file by design —
+  don't inline it.
+- **Deploy and commit are separate steps.** `deploy_kuvira.sh` uploads the working tree as a zip,
+  so it does not care what is committed. Commit first, then deploy, or you lose the ability to tell
+  what is live.
+- Commit messages: a one-line summary, then a body explaining *why* — grouped by area
+  (question bank / narration / layout / tooling / docs) and ending with what was verified live.
+  Match the existing log.
+
+After anything that changes the shipped folder, the round is only finished when:
+`git push` succeeded, `bash SOURCE/deploy_kuvira.sh` reported Success, **and** the live URL was
+curl-verified (see `DEPLOYMENT.md`).
+
 ## Quick reference for whoever reads this directly
 
 | Need | Command |

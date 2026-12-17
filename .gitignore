@@ -1,6 +1,23 @@
 SOURCE/gemini_key.txt
+SOURCE/__pycache__/
 vo_script.json.v1.bak
-LT_Quiz_SCORM_v2.zip
+
+# Build artifacts — regenerable from scorm-quiz/, too big for git
 LT_Quiz_SCORM.zip
+LT_Quiz_SCORM_v2.zip
+LT_Quiz_SCORM_v4.zip
+LT_Quiz_SCORM_v5_Environment.zip
+LT_Quiz_v5_Environment_SITE.zip
+Feedback_v3_Pending_Images.zip
 LT_Quiz_BeforeAfter_v2.zip
+
+# Client review documents and raw capture folders (delivered by email, not versioned)
 LT_Quiz_Feedback_v2_Before_After.html
+LT_Quiz_Feedback_v3_Before_After.html
+LT_Quiz_BeforeAfter_v2/
+LT_Quiz_BeforeAfter_v4/
+Feedback_v3_Pending_Images/
+
+# Dead Vercel deploy metadata — the project is hosted on kuvira.in now
+scorm-quiz/.vercel/
+scorm-quiz/.env.local

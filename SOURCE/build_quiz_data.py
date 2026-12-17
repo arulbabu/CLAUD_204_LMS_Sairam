@@ -7,7 +7,7 @@ Also converts API PNGs -> compressed JPGs into the app assets folder.
 import json, os, sys
 from PIL import Image
 
-BASE = r"C:\Users\ABDON\OneDrive - kuvira Cybernetics\KUVIRA 2\CLAUD_204_LMS_Sairam"
+BASE = r"D:\OneDrive - kuvira Cybernetics\KUVIRA_2_New\CLAUD_204_LMS_Sairam"
 APP = os.path.join(BASE, "scorm-quiz")
 API_DIR = os.path.join(BASE, "SOURCE", "Generated_API")
 OPT_DIR = os.path.join(APP, "assets", "images", "options")

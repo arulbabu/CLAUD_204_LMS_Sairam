@@ -1,7 +1,7 @@
 """Generate 70 main question scene images (16:9) via Nano Banana Pro, with L&T helmet logo."""
 import json, base64, os, time, urllib.request, urllib.error, random
 
-BASE = r"C:\Users\ABDON\OneDrive - kuvira Cybernetics\KUVIRA 2\CLAUD_204_LMS_Sairam"
+BASE = r"D:\OneDrive - kuvira Cybernetics\KUVIRA_2_New\CLAUD_204_LMS_Sairam"
 KEY = open(os.path.join(BASE, "SOURCE", "gemini_key.txt")).read().strip()
 LOGO = os.path.join(BASE, "SOURCE", "lt_logo.png")
 OUT = os.path.join(BASE, "SOURCE", "Generated_Scenes")

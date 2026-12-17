@@ -1,6 +1,6 @@
 import json, base64, os, sys, time, urllib.request, urllib.error, random
 
-BASE = r"C:\Users\ABDON\OneDrive - kuvira Cybernetics\KUVIRA 2\CLAUD_204_LMS_Sairam"
+BASE = r"D:\OneDrive - kuvira Cybernetics\KUVIRA_2_New\CLAUD_204_LMS_Sairam"
 KEY = open(os.path.join(BASE, "SOURCE", "gemini_key.txt")).read().strip()
 LOGO = os.path.join(BASE, "SOURCE", "lt_logo.png")
 OUT_PNG = os.path.join(BASE, "SOURCE", "Generated_API")

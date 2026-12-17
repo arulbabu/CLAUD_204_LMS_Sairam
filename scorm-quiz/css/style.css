@@ -543,6 +543,24 @@ body {
   .question-image-wrap img { max-height: none; max-width: 100%; width: 100%; flex: 1 1 auto; min-height: 0; object-fit: cover; }
 }
 
+/* Image-less questions (the Environment section carries no scene photo): the
+   engine adds .no-scene-image, so collapse the now-empty image column instead
+   of leaving half the screen blank beside the options. Must stay AFTER the
+   992px grid block above — source order decides the tie. */
+@media (min-width: 992px) {
+  .quiz-body.no-scene-image {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "qcard"
+      "options";
+  }
+  .quiz-body.no-scene-image .options-grid {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+  }
+}
+
 @media (min-width: 1400px) {
   .question-text { font-size: 22px; }
   .option-btn    { font-size: 17px; }

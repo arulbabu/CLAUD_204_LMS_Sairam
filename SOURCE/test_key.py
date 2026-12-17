@@ -1,6 +1,6 @@
 import json, urllib.request, sys
 
-KEY = open(r"C:\Users\ABDON\OneDrive - kuvira Cybernetics\KUVIRA 2\CLAUD_204_LMS_Sairam\SOURCE\gemini_key.txt").read().strip()
+KEY = open(r"D:\OneDrive - kuvira Cybernetics\KUVIRA_2_New\CLAUD_204_LMS_Sairam\SOURCE\gemini_key.txt").read().strip()
 
 req = urllib.request.Request(
     "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",

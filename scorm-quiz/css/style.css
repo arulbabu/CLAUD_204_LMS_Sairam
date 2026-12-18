@@ -679,9 +679,9 @@ body {
    Lives in the question card's top-right corner (client-marked position).
    Clickable: pauses/resumes the countdown when that setting is enabled. */
 .timer-circle {
-  width: 62px;
-  height: 62px;
-  min-width: 62px;
+  width: 104px;
+  height: 104px;
+  min-width: 104px;
   border-radius: 50%;
   background: var(--grad-btn);
   color: #fff;
@@ -689,8 +689,8 @@ body {
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  font-size: 21px;
-  border: 3px solid rgba(255,255,255,0.85);
+  font-size: 40px;
+  border: 4px solid rgba(255,255,255,0.85);
   box-shadow: 0 0 14px rgba(253,185,19,0.65);
   text-shadow: 0 1px 2px rgba(0,0,0,0.3);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -1395,7 +1395,7 @@ body {
   .quiz-header .brand img { height: 26px; width: auto; max-width: 110px; min-width: 0; padding: 3px 5px; }
   .header-right { gap: 6px; }
   .lang-btn { padding: 4px 7px; font-size: 10px; }
-  .timer-circle { width: 46px; height: 46px; min-width: 46px; font-size: 16px; }
+  .timer-circle { width: 70px; height: 70px; min-width: 70px; font-size: 26px; }
   .settings-btn { min-width: 30px; min-height: 30px; font-size: 16px; padding: 6px; }
   .landing-card { padding: 24px 18px 22px; border-radius: 18px; }
   .landing-logo { width: min(220px, 80%); }

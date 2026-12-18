@@ -152,12 +152,14 @@
     <!-- Question card: stands out on its own. The timer lives here, top-right,
          per client markup. Clicking it pauses/resumes when that is enabled. -->
     <div class="question-card" id="questionCard">
-      <div class="question-card-top">
+      <div class="question-content">
         <div class="question-meta" id="questionMeta">Question 1 of 60</div>
+        <p class="question-text" id="questionText">Loading question...</p>
+      </div>
+      <div class="timer-cell">
         <div class="timer-circle" id="timerDisplay" role="button" tabindex="0"
              title="Click to pause / resume">30</div>
       </div>
-      <p class="question-text" id="questionText">Loading question...</p>
     </div>
 
     <div class="question-image-wrap">

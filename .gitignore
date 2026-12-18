@@ -21,3 +21,4 @@ Feedback_v3_Pending_Images/
 # Dead Vercel deploy metadata — the project is hosted on kuvira.in now
 scorm-quiz/.vercel/
 scorm-quiz/.env.local
+backups/

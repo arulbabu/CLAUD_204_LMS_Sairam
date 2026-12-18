@@ -69,7 +69,7 @@ REMOTE
 # so hand it a real Windows path for the scratch file.
 SCRATCH="$LOCALAPPDATA/Temp/lt_deploy_remote.sh"
 printf '%s' "$SCRIPT" > "$SCRATCH"
-PAYLOAD=$(SCRATCH_WIN="$(cygpath -m "$SCRATCH")" C:/Python313/python.exe - <<'PY'
+PAYLOAD=$(SCRATCH_WIN="$(cygpath -m "$SCRATCH")" python - <<'PY'
 import json, os
 body = open(os.environ["SCRATCH_WIN"], encoding="utf-8").read()
 print(json.dumps({"commands": [

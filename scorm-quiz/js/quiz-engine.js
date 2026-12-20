@@ -8,7 +8,7 @@
   var currentLang = "en";
   var answeredCorrect = null; // null = unanswered; true/false once locked
   var randomOrder = false;
-  var selectedCategory = "";  // "" = None (all questions); otherwise a category name
+  var selectedCategory = "";  // "" = All (all questions); otherwise a category name
   var questionOrder = []; // array of indices into QUIZ_QUESTIONS
   var revealed = false;   // has the correct answer been shown for this question?
 
@@ -190,7 +190,7 @@
     });
 
     // Category filter: picking a group restarts the run with only that type;
-    // "None" (value "") restores the full bank.
+    // "All" (value "") restores the full bank.
     categoryFilter.addEventListener("change", function () {
       selectedCategory = categoryFilter.value;
       buildOrder();

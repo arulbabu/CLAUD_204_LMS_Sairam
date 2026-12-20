@@ -1723,3 +1723,49 @@
 11:04:20   hi/q85-optB ERR TimeoutError:  (attempt 1)
 11:04:25   hi/q85-optB OK 23KB
 11:04:25 DONE {'ok': 414, 'skip': 0, 'fail': 0} fails: none
+17:43:21 START edge vo q1-2: 45 clips
+17:43:25   en/q2-ans OK 21KB
+17:43:25   en/q1-q OK 45KB
+17:43:25   ta/q1-q OK 62KB
+17:43:25   hi/q1-q OK 60KB
+17:43:26   en/q2-optD OK 21KB
+17:43:26   ta/q2-ans OK 26KB
+17:43:27   ta/q2-optD OK 26KB
+17:43:27   hi/q2-ans OK 22KB
+17:43:28   hi/q2-optD OK 22KB
+17:43:28 DONE {'ok': 9, 'skip': 36, 'fail': 0} fails: none
+17:43:29 START edge vo q16-16: 18 clips
+17:43:31   en/q16-optA OK 79KB
+17:43:31   en/q16-optB OK 54KB
+17:43:31   ta/q16-ans OK 92KB
+17:43:32   en/q16-ans OK 79KB
+17:43:32   ta/q16-optA OK 92KB
+17:43:33   hi/q16-ans OK 83KB
+17:43:33   ta/q16-optB OK 67KB
+17:43:34   hi/q16-optA OK 83KB
+17:43:34   hi/q16-optB OK 69KB
+17:43:34 DONE {'ok': 9, 'skip': 9, 'fail': 0} fails: none
+17:43:35 START edge vo q30-30: 18 clips
+17:43:37   en/q30-ans OK 60KB
+17:43:38   ta/q30-optD OK 87KB
+17:43:38   en/q30-optD OK 60KB
+17:43:39   ta/q30-ans OK 87KB
+17:43:40   hi/q30-optD OK 83KB
+17:43:41   hi/q30-ans OK 83KB
+17:43:41 DONE {'ok': 6, 'skip': 12, 'fail': 0} fails: none
+17:43:41 START edge vo q35-35: 18 clips
+17:43:43   en/q35-optA OK 32KB
+17:43:43   en/q35-ans OK 32KB
+17:43:44   hi/q35-ans OK 43KB
+17:43:45   ta/q35-ans OK 69KB
+17:43:45   ta/q35-optA OK 69KB
+17:43:45   hi/q35-optA OK 43KB
+17:43:45 DONE {'ok': 6, 'skip': 12, 'fail': 0} fails: none
+17:43:46 START edge vo q59-59: 18 clips
+17:43:48   en/q59-ans OK 97KB
+17:43:48   en/q59-optC OK 97KB
+17:43:49   ta/q59-optC OK 104KB
+17:43:50   ta/q59-ans OK 104KB
+17:43:51   hi/q59-ans OK 114KB
+17:43:52   hi/q59-optC OK 114KB
+17:43:52 DONE {'ok': 6, 'skip': 12, 'fail': 0} fails: none

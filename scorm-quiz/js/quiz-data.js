@@ -8,7 +8,7 @@ var QUIZ_QUESTIONS = [
     qno: 1,
     category: "PPE",
     question: {
-      en: "What is the primary purpose of a hard hat on a construction site?",
+      en: "What is the primary purpose of a hard hat helmet on a construction site?",
       ta: "கட்டுமான தளத்தில் ஹார்ட் ஹேட் (பாதுகாப்பு தலைக்கவசம்) அணிவதன் முதன்மை நோக்கம் என்ன?",
       hi: "निर्माण स्थल पर हार्ड हैट (सुरक्षा हेलमेट) पहनने का मुख्य उद्देश्य क्या है?"
     },
@@ -77,9 +77,9 @@ var QUIZ_QUESTIONS = [
         hi: "वज़न उठाने के लिए सपोर्ट बेल्ट"
       },
       D: {
-        en: "A full-body harness with a shock-absorbing lanyard",
-        ta: "அதிர்ச்சியை உறிஞ்சும் லான்யார்டுடன் கூடிய முழு-உடல் ஹார்னஸ்",
-        hi: "शॉक-अब्ज़ॉर्बिंग लैनयार्ड वाला पूरा-शरीर हार्नेस"
+        en: "Double Lanyard Safety Harness",
+        ta: "டபுள் லான்யார்டு பாதுகாப்பு ஹார்னஸ்",
+        hi: "डबल लैनयार्ड सेफ्टी हार्नेस"
       }
     },
     correct: "D"
@@ -573,14 +573,14 @@ var QUIZ_QUESTIONS = [
     imageCaption: "",
     options: {
       A: {
-        en: "About 5,000 lbs (22 kN), or an engineered system with a safety factor of two",
-        ta: "சுமார் 5,000 பவுண்டுகள் (22 kN), அல்லது இரட்டை பாதுகாப்பு காரணியுடன் வடிவமைக்கப்பட்ட அமைப்பு",
-        hi: "लगभग 5,000 पाउंड (22 kN), या दो के सुरक्षा कारक वाला इंजीनियर्ड सिस्टम"
+        en: "About 2,267 kg (22 kN), or an engineered system with a safety factor of two",
+        ta: "சுமார் 2,267 கிலோ (22 kN), அல்லது இரட்டை பாதுகாப்பு காரணியுடன் வடிவமைக்கப்பட்ட அமைப்பு",
+        hi: "लगभग 2,267 किग्रा (22 kN), या दो के सुरक्षा कारक वाला इंजीनियर्ड सिस्टम"
       },
       B: {
-        en: "About 500 lbs (2.2 kN) per attached worker",
-        ta: "இணைக்கப்பட்ட ஒவ்வொரு தொழிலாளிக்கும் சுமார் 500 lbs (2.2 kN)",
-        hi: "जुड़े हुए प्रत्येक मज़दूर के लिए लगभग 500 lbs (2.2 kN)"
+        en: "About 227 kg (2.2 kN) per attached worker",
+        ta: "இணைக்கப்பட்ட ஒவ்வொரு தொழிலாளிக்கும் சுமார் 227 கிலோ (2.2 kN)",
+        hi: "जुड़े हुए प्रत्येक मज़दूर के लिए लगभग 227 किग्रा (2.2 kN)"
       },
       C: {
         en: "Any structural steel member, without assessment",
@@ -1066,9 +1066,9 @@ var QUIZ_QUESTIONS = [
         hi: "शिफ़्ट ख़त्म होने तक उसका इस्तेमाल जारी रखना"
       },
       D: {
-        en: "Report it, isolate/de-energize it, and have it replaced by a qualified person",
-        ta: "புகாரளித்து, தனிமைப்படுத்தி/மின்நீக்கம் செய்து, தகுதியான நபரால் மாற்றச் செய்யவும்",
-        hi: "रिपोर्ट करें, आइसोलेट/डी-एनर्जाइज़ करें और योग्य व्यक्ति से बदलवाएं"
+        en: "Report it, isolate/de-energize it, and have it replaced by an Authorized Electrician",
+        ta: "புகாரளித்து, தனிமைப்படுத்தி/மின்நீக்கம் செய்து, அங்கீகரிக்கப்பட்ட மின்வல்லுநரால் (Authorized Electrician) மாற்றச் செய்யவும்",
+        hi: "रिपोर्ट करें, आइसोलेट/डी-एनर्जाइज़ करें और अधिकृत इलेक्ट्रीशियन (Authorized Electrician) से बदलवाएं"
       }
     },
     correct: "D"
@@ -1233,9 +1233,9 @@ var QUIZ_QUESTIONS = [
     imageCaption: "",
     options: {
       A: {
-        en: "A trained and designated competent person",
-        ta: "பயிற்சி பெற்ற மற்றும் நியமிக்கப்பட்ட தகுதிவாய்ந்த நபர்",
-        hi: "प्रशिक्षित और नामित सक्षम व्यक्ति"
+        en: "A trained and designated Authorized Scaffolder",
+        ta: "பயிற்சி பெற்ற மற்றும் நியமிக்கப்பட்ட அங்கீகரிக்கப்பட்ட சாரக்கட்டு அமைப்பாளர் (Authorized Scaffolder)",
+        hi: "प्रशिक्षित और नामित अधिकृत स्कैफोल्डर (Authorized Scaffolder)"
       },
       B: {
         en: "Any available worker",
@@ -2081,9 +2081,9 @@ var QUIZ_QUESTIONS = [
         hi: "कोई भी नियमित कार्य जो मेथड स्टेटमेंट में पहले से शामिल है"
       },
       C: {
-        en: "High-risk activities such as hot work, confined-space entry, or work at height",
-        ta: "ஹாட் ஒர்க், மூடிய இட நுழைவு அல்லது உயர வேலை போன்ற அதிக ஆபத்துள்ள செயல்பாடுகள்",
-        hi: "हॉट वर्क, कन्फाइंड-स्पेस एंट्री या ऊंचाई पर काम जैसी उच्च जोखिम गतिविधियां"
+        en: "All work activities including general field work, not only high-risk tasks such as hot work, confined-space entry, or work at height",
+        ta: "ஹாட் ஒர்க், மூடிய இட நுழைவு அல்லது உயர வேலை போன்ற அதிக ஆபத்துள்ள பணிகள் மட்டுமல்ல, பொது கள வேலை உட்பட அனைத்து வேலைகளுக்கும்",
+        hi: "हॉट वर्क, कन्फाइंड-स्पेस एंट्री या ऊंचाई पर काम जैसी केवल उच्च जोखिम गतिविधियां ही नहीं, बल्कि सामान्य फील्ड वर्क सहित सभी कार्य गतिविधियां"
       },
       D: {
         en: "Only tasks performed by subcontractors",

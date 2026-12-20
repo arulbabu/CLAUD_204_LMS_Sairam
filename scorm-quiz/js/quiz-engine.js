@@ -8,6 +8,7 @@
   var currentLang = "en";
   var answeredCorrect = null; // null = unanswered; true/false once locked
   var randomOrder = false;
+  var selectedCategory = "";  // "" = None (all questions); otherwise a category name
   var questionOrder = []; // array of indices into QUIZ_QUESTIONS
   var revealed = false;   // has the correct answer been shown for this question?
 
@@ -52,6 +53,7 @@
   var prevBtnToggle = document.getElementById("prevBtnToggle");
   var langButtons = document.querySelectorAll(".lang-btn");
   var randomToggle = document.getElementById("randomToggle");
+  var categoryFilter = document.getElementById("categoryFilter");
   var pauseTimerToggle = document.getElementById("pauseTimerToggle");
   var clickPauseToggle = document.getElementById("clickPauseToggle");
   var secondsInput = document.getElementById("secondsInput");
@@ -70,7 +72,13 @@
   var PASS_PERCENT = 70;
 
   function buildOrder() {
+    // Start from all indices, then narrow to the selected category (if any).
     questionOrder = QUIZ_QUESTIONS.map(function (_, i) { return i; });
+    if (selectedCategory) {
+      questionOrder = questionOrder.filter(function (i) {
+        return QUIZ_QUESTIONS[i].category === selectedCategory;
+      });
+    }
     if (randomOrder) {
       for (var i = questionOrder.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
@@ -79,6 +87,27 @@
         questionOrder[j] = tmp;
       }
     }
+  }
+
+  // How many questions are in the current (possibly filtered) run.
+  function orderCount() {
+    return questionOrder.length;
+  }
+
+  // Fill the header dropdown with the categories present in the bank,
+  // in first-seen order, each labelled with its question count.
+  function populateCategories() {
+    var seen = [];
+    QUIZ_QUESTIONS.forEach(function (q) {
+      if (seen.indexOf(q.category) === -1) seen.push(q.category);
+    });
+    seen.forEach(function (cat) {
+      var n = QUIZ_QUESTIONS.filter(function (q) { return q.category === cat; }).length;
+      var opt = document.createElement("option");
+      opt.value = cat;
+      opt.textContent = cat + " (" + n + ")";
+      categoryFilter.appendChild(opt);
+    });
   }
 
   function text(field) {
@@ -90,6 +119,7 @@
 
   function init() {
     ScormAPI.init();
+    populateCategories();
     buildOrder();
 
     landingCount.textContent = QUIZ_QUESTIONS.length;
@@ -156,6 +186,18 @@
       currentIndex = 0;
       correctCount = 0;
       answers = {};
+      loadQuestion(0);
+    });
+
+    // Category filter: picking a group restarts the run with only that type;
+    // "None" (value "") restores the full bank.
+    categoryFilter.addEventListener("change", function () {
+      selectedCategory = categoryFilter.value;
+      buildOrder();
+      currentIndex = 0;
+      correctCount = 0;
+      answers = {};
+      QuizAudio.stop();
       loadQuestion(0);
     });
 
@@ -345,7 +387,7 @@
   function renderQuestion() {
     var q = currentQuestion();
 
-    questionMeta.textContent = "Question " + (currentIndex + 1) + " of " + QUIZ_QUESTIONS.length;
+    questionMeta.textContent = "Question " + (currentIndex + 1) + " of " + orderCount();
     questionText.textContent = text(q.question);
 
     var imgWrap = questionImage.parentElement;
@@ -427,10 +469,10 @@
       el.style.animation = "";
     });
 
-    nextBtn.textContent = index === QUIZ_QUESTIONS.length - 1 ? "Finish" : "Next";
+    nextBtn.textContent = index === orderCount() - 1 ? "Finish" : "Next";
 
-    progressFill.style.width = (index / QUIZ_QUESTIONS.length) * 100 + "%";
-    slideCount.textContent = (index + 1) + " / " + QUIZ_QUESTIONS.length;
+    progressFill.style.width = (index / orderCount()) * 100 + "%";
+    slideCount.textContent = (index + 1) + " / " + orderCount();
 
     // Revisiting an answered question (Previous): restore its locked state
     // silently instead of re-running the clock and the voice-over.
@@ -622,7 +664,7 @@
   }
 
   function onNext() {
-    if (currentIndex < QUIZ_QUESTIONS.length - 1) {
+    if (currentIndex < orderCount() - 1) {
       currentIndex++;
       loadQuestion(currentIndex);
     } else {
@@ -641,7 +683,7 @@
     QuizAudio.stop();
     clearInterval(timer);
     progressFill.style.width = "100%";
-    var total = QUIZ_QUESTIONS.length;
+    var total = orderCount();
     // Score from the answer records, so revisiting via Previous cannot
     // double-count a question.
     correctCount = Object.keys(answers).reduce(function (n, k) {

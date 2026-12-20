@@ -653,6 +653,43 @@ body {
   justify-content: flex-end;
 }
 
+/* Category filter dropdown — opaque and high-contrast (no translucency). */
+.category-filter {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text-dark);
+  background-color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  padding: 7px 34px 7px 14px;
+  min-width: 150px;
+  max-width: 230px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+  /* custom caret so the control reads clearly on the blue header */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' fill='none' stroke='%230B2A44' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.category-filter:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.26); }
+
+.category-filter:focus-visible {
+  outline: 3px solid var(--lt-cyan, #35C1E8);
+  outline-offset: 2px;
+}
+
+.category-filter option {
+  color: var(--text-dark);
+  background-color: #ffffff;
+  font-weight: 600;
+}
+
 .settings-btn {
   background: rgba(255,255,255,0.15);
   border: none;
@@ -1410,6 +1447,7 @@ body {
   .quiz-header .brand-title { font-size: 14px; }
   .quiz-header .brand img { height: 26px; width: auto; max-width: 110px; min-width: 0; padding: 3px 5px; }
   .header-right { gap: 6px; }
+  .category-filter { font-size: 11px; min-width: 112px; max-width: 150px; padding: 5px 26px 5px 10px; }
   .lang-btn { padding: 4px 7px; font-size: 10px; }
   .timer-circle { width: 70px; height: 70px; min-width: 70px; font-size: 26px; }
   .settings-btn { min-width: 30px; min-height: 30px; font-size: 16px; padding: 6px; }
